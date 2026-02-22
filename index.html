@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraBella</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="petalas">
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<input type="checkbox" id="cart-toggle">
+
+<header>
+  <div class="logo">FloraBella</div>
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Flores</a>
+    <a href="#">Presentes</a>
+    <a href="#">Contato</a>
+  </nav>
+
+  <label for="cart-toggle" class="cart-icon">
+    🛒 <span id="cart-count">0</span>
+  </label>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Flores que encantam</h1>
+    <p>Elegância natural para momentos inesquecíveis</p>
+    <button class="primary-btn">Comprar Agora</button>
+  </div>
+</section>
+
+<!-- MAIS VENDIDAS -->
+<section class="best-sellers">
+  <h2>🌸 Mais Vendidas</h2>
+  <div class="grid">
+
+    <div class="card destaque">
+      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Rosas">
+      <h3>Rosas Vermelhas Premium</h3>
+      <p class="price">R$ 129,90</p>
+      <button onclick="addToCart('Rosas Vermelhas Premium',129.90)">Adicionar</button>
+    </div>
+
+    <div class="card destaque">
+      <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600" alt="Buquê colorido">
+      <h3>Buquê Colorido Luxo</h3>
+      <p class="price">R$ 109,90</p>
+      <button onclick="addToCart('Buquê Colorido Luxo',109.90)">Adicionar</button>
+    </div>
+
+    <div class="card destaque">
+      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600" alt="Lírios">
+      <h3>Lírios Brancos Elegance</h3>
+      <p class="price">R$ 119,90</p>
+      <button onclick="addToCart('Lírios Brancos',119.90)">Adicionar</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section class="produtos">
+  <h2>Nossos Arranjos</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1496065187959-7f07b8353c55?w=600" alt="Arranjo floral">
+      <h3>Arranjo Romântico</h3>
+      <p class="price">R$ 89,90</p>
+      <button onclick="addToCart('Arranjo Romântico',89.90)">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=600" alt="Girassóis">
+      <h3>Girassóis Radiantes</h3>
+      <p class="price">R$ 79,90</p>
+      <button onclick="addToCart('Girassóis Radiantes',79.90)">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1524594154908-edd9b7c59c84?w=600" alt="Orquídeas">
+      <h3>Orquídeas Nobres</h3>
+      <p class="price">R$ 149,90</p>
+      <button onclick="addToCart('Orquídeas Nobres',149.90)">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?w=600" alt="Tulipas">
+      <h3>Tulipas Elegantes</h3>
+      <p class="price">R$ 99,90</p>
+      <button onclick="addToCart('Tulipas Elegantes',99.90)">Adicionar</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="decoracao">
+  <h2>Flores para todos os momentos</h2>
+  <p>Casamentos • Aniversários • Datas especiais</p>
+</section>
+
+<!-- CARRINHO -->
+<div class="cart">
+  <h2>Seu Carrinho</h2>
+  <ul id="cart-items"></ul>
+  <p class="total">Total: R$ <span id="cart-total">0.00</span></p>
+  <button class="primary-btn">Finalizar Compra</button>
+</div>
+
+<footer>
+  © 2026 FloraBella • Entregando emoções
+</footer>
+
+<script>
+let total = 0;
+let count = 0;
+
+function addToCart(nome, preco){
+  const lista = document.getElementById("cart-items");
+  const totalElemento = document.getElementById("cart-total");
+  const countElemento = document.getElementById("cart-count");
+
+  const item = document.createElement("li");
+  item.textContent = `${nome} — R$ ${preco.toFixed(2)}`;
+
+  lista.appendChild(item);
+
+  total += preco;
+  count++;
+
+  totalElemento.textContent = total.toFixed(2);
+  countElemento.textContent = count;
+
+  document.getElementById("cart-toggle").checked = true;
+}
+</script>
+
+</body>
+</html>
